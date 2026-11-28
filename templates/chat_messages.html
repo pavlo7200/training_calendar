@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Сообщения</title>
+    <!-- вот эта строчка обновляет ТОЛЬКО iframe раз в 3 секунды -->
+    <meta http-equiv="refresh" content="3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; background: #f4f6f8; }
+    </style>
+</head>
+<body>
+<div class="chat-box">
+    {# Рендерим в обратном порядке + column-reverse = новые внизу + скролл сразу вниз #}
+    {% for m in messages|reverse %}
+        <div class="msg {{ 'me' if m.sender_id == current_user.id else 'them' }}">
+            <div class="text">{{ m.text }}</div>
+            <div class="time">{{ m.created_at.strftime('%d.%m %H:%M') }}</div>
+        </div>
+    {% else %}
+        <p class="empty-note" style="text-align:center; margin-top:20px;">
+            Сообщений пока нет. Напишите первым!
+        </p>
+    {% endfor %}
+</div>
+</body>
+</html>

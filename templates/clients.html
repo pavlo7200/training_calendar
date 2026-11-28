@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Мои клиенты{% endblock %}
+
+{% block content %}
+<h1>Мои клиенты</h1>
+
+<div class="panel" style="max-width: 500px;">
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="panel-head">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <a href="{{ url_for('index') }}" class="btn-back">← Назад</a>
+            <span>Клиенты ({{ clients|length }})</span>
+        </div>
+    </div>
+
+    <ul class="client-list">
+        {% for c in clients %}
+            <li class="client-item">
+                <span class="client-name">{{ c.username }}</span>
+                <form action="{{ url_for('remove_client', client_id=c.id) }}"
+                      method="post" style="margin: 0;">
+                    <button type="submit" class="btn-delete"
+                            title="Открепить клиента">×</button>
+                </form>
+            </li>
+        {% else %}
+            <li class="empty-note">У вас пока нет клиентов — добавьте первого ниже</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 16px 0;">
+
+    <form method="POST" action="{{ url_for('add_client') }}" class="add-form">
+        <input type="text" name="username" placeholder="Ник клиента" required>
+        <button type="submit">Добавить клиента</button>
+    </form>
+</div>
+{% endblock %}

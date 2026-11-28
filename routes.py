@@ -7,9 +7,12 @@ from flask_login import login_user, logout_user
 from flask_login import login_required, current_user
 # куча импортов которые нельзя трогать никому, только добавлять
 
+from sqlalchemy import or_, and_
+from models import Message
 
 from config import app, db
 from models import User, Train, TrainList, Comment
+
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -65,7 +68,7 @@ WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
 @app.route("/")
 @login_required
-def index():  # календарь
+def index():
     today = date.today()
     year = request.args.get("year", default=today.year, type=int)
     month = request.args.get("month", default=today.month, type=int)
@@ -73,19 +76,21 @@ def index():  # календарь
     weeks = calendar.monthcalendar(year, month)
 
     if current_user.role == "trainer":
-        # тренер видит все события за месяц
-        rows = (Train.query
-                .filter_by(year=year, month=month)
-                .order_by(Train.day, Train.time)
-                .all())
+        client_ids = db.session.scalars(
+            db.select(User.id).filter_by(trainer_id=current_user.id)
+        ).all()
+        if client_ids:
+            rows = (Train.query
+                    .filter(Train.user_id.in_(client_ids), Train.year == year, Train.month == month)
+                    .order_by(Train.day, Train.time)
+                    .all())
+        else:
+            rows = []
     else:
-        # клиент видит только свои события
         rows = (Train.query
                 .filter_by(user_id=current_user.id, year=year, month=month)
                 .order_by(Train.day, Train.time)
                 .all())
-
-    # имена пользователей, чтобы тренер видел, чья тренировка
     usernames = {}
     for u in db.session.scalars(db.select(User)).all():
         usernames[u.id] = u.username
@@ -93,7 +98,7 @@ def index():  # календарь
     events = {}
     for e in rows:
         events.setdefault(e.day, []).append(
-            (e.time, e.title, e.id, usernames.get(e.user_id, "—"))
+            (e.time, e.title, e.id, usernames.get(e.user_id, "—"), e.user_id)
         )
 
     prev_y, prev_m = (year - 1, 12) if month == 1 else (year, month - 1)
@@ -115,9 +120,13 @@ def index():  # календарь
     )
 
 
-@app.route("/add_training_day", methods=["POST"])  # добавление события в календарь
+@app.route("/add_training_day", methods=["POST"])
 @login_required
 def add_event():
+    # Тренерам нельзя создавать тренировки
+    if current_user.role == "trainer":
+        return "Только клиенты могут добавлять тренировки", 403
+
     date_str = request.form.get("date")
     time_str = request.form.get("time")
     title = (request.form.get("title") or "").strip()
@@ -277,3 +286,154 @@ def add_comment():
     db.session.add(Comment(train_id=train.id, author_id=current_user.id, text=text))
     db.session.commit()
     return redirect(url_for("train_page", train_id=train.id))
+
+# ============ УПРАВЛЕНИЕ КЛИЕНТАМИ (только тренер) ============
+
+@app.route("/clients")
+@login_required
+def clients_page():
+    if current_user.role != "trainer":
+        return "Только тренер может управлять клиентами", 403
+
+    clients = db.session.scalars(
+        db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
+    ).all()
+    return render_template("clients.html", clients=clients)
+
+
+@app.route("/trainer/add_client", methods=["POST"])
+@login_required
+def add_client():
+    if current_user.role != "trainer":
+        return "Только тренер может добавлять клиентов", 403
+
+    username = (request.form.get("username") or "").strip()
+    error = None
+
+    if not username:
+        error = "Введите ник клиента"
+    else:
+        client = db.session.scalar(
+            db.select(User).filter_by(username=username, role="client")
+        )
+
+        if not client:
+            error = "Клиент с таким ником не найден"
+        elif client.trainer_id is not None:
+            error = "У этого клиента уже есть тренер"
+
+    # Если есть ошибка — возвращаем ту же страницу с сообщением
+    if error:
+        clients = db.session.scalars(
+            db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
+        ).all()
+        return render_template("clients.html", clients=clients, error=error)
+
+    # Если всё хорошо — прикрепляем клиента
+    client.trainer_id = current_user.id
+    db.session.commit()
+    return redirect(url_for("clients_page"))
+
+@app.route("/trainer/remove_client/<int:client_id>", methods=["POST"])
+@login_required
+def remove_client(client_id):
+    if current_user.role != "trainer":
+        return "Только тренер может откреплять клиентов", 403
+
+    client = db.session.get(User, client_id)
+    if not client or client.trainer_id != current_user.id:
+        return "Клиент не найден или не ваш", 404
+
+    client.trainer_id = None
+    db.session.commit()
+    return redirect(url_for("clients_page"))
+
+
+# ============ ЧАТ ============
+
+@app.route("/chat")
+@login_required
+def chat_home():
+    # тренер видит список клиентов для переписки (без формы добавления)
+    if current_user.role == "trainer":
+        clients = db.session.scalars(
+            db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
+        ).all()
+        return render_template("chat_list.html", clients=clients)
+
+    # клиент без тренера — некуда идти
+    if not current_user.trainer_id:
+        return "У вас пока не назначен тренер. Попросите тренера добавить вас.", 400
+
+    return redirect(url_for("chat_with", user_id=current_user.trainer_id))
+
+
+@app.route("/chat/<int:user_id>")
+@login_required
+def chat_with(user_id):
+    partner = db.session.get(User, user_id)
+    if not partner:
+        return "Пользователь не найден", 404
+
+    if current_user.role == "client":
+        if partner.id != current_user.trainer_id:
+            return "Нет доступа к этому чату", 403
+    else:
+        if partner.trainer_id != current_user.id:
+            return "Нет доступа к этому чату", 403
+
+    return render_template("chat.html", partner=partner)
+
+
+@app.route("/chat/<int:user_id>/messages")
+@login_required
+def chat_messages(user_id):
+    partner = db.session.get(User, user_id)
+    if not partner:
+        return "Пользователь не найден", 404
+
+    if current_user.role == "client":
+        if partner.id != current_user.trainer_id:
+            return "Нет доступа", 403
+    else:
+        if partner.trainer_id != current_user.id:
+            return "Нет доступа", 403
+
+    messages = db.session.scalars(
+        db.select(Message)
+        .filter(or_(
+            and_(Message.sender_id == current_user.id, Message.receiver_id == partner.id),
+            and_(Message.sender_id == partner.id, Message.receiver_id == current_user.id),
+        ))
+        .order_by(Message.created_at)
+    ).all()
+
+    return render_template(
+        "chat_messages.html", messages=messages, current_user=current_user
+    )
+
+
+@app.route("/chat/send/<int:receiver_id>", methods=["POST"])
+@login_required
+def send_message(receiver_id):
+    receiver = db.session.get(User, receiver_id)
+    if not receiver:
+        return "Получатель не найден", 404
+
+    if current_user.role == "client":
+        if receiver.id != current_user.trainer_id:
+            return "Нет доступа", 403
+    else:
+        if receiver.trainer_id != current_user.id:
+            return "Нет доступа", 403
+
+    text = (request.form.get("text") or "").strip()
+    if text:
+        db.session.add(Message(
+            sender_id=current_user.id,
+            receiver_id=receiver.id,
+            text=text,
+        ))
+        db.session.commit()
+
+    return redirect(url_for("chat_with", user_id=receiver.id))

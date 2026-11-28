@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Чат{% endblock %}
+
+{% block content %}
+<h1>Чат с клиентами</h1>
+
+<div class="panel" style="max-width: 500px;">
+    <div class="panel-head">
+        <span>Выберите клиента</span>
+        <!-- Кнопка выхода из чата для тренера -->
+        <a href="{{ url_for('index') }}" class="btn-exit-chat">Выйти из чата</a>
+    </div>
+
+    <ul class="client-list">
+        {% for c in clients %}
+            <li>
+                <a href="{{ url_for('chat_with', user_id=c.id) }}">{{ c.username }}</a>
+            </li>
+        {% else %}
+            <li class="empty-note">
+                У вас пока нет клиентов.
+                <a href="{{ url_for('clients_page') }}">Добавить клиентов →</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

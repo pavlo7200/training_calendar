@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <title>{% block title %}Календарь тренировок{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %} <!-- НОВОЕ: для мета-тега обновления -->
 </head>
 <body>
 <div class="container">
-
 
     {% if current_user.is_authenticated %}
     <header class="top-bar">
@@ -16,14 +16,22 @@
             тренер
             {% else %}
             клиент
-            {% endif %}</p>
-        <form method="post" action="{{ url_for('logout') }}">
-            <button>Выйти</button>
-        </form>
+            {% endif %}
+        </p>
+        <div class="top-bar-actions">
+            {% if current_user.role == 'trainer' %}
+                <a href="{{ url_for('clients_page') }}" class="top-bar-btn btn-clients">Клиенты</a>
+            {% endif %}
 
+            <!-- Кнопка "Чат" теперь всегда ведет в чат, без замены на "Выйти" -->
+            <a href="{{ url_for('chat_home') }}" class="top-bar-btn btn-chat">Чат</a>
+
+            <form method="post" action="{{ url_for('logout') }}" style="margin: 0; display: flex;">
+                <button class="top-bar-btn btn-logout">Выйти</button>
+            </form>
+        </div>
     </header>
     {% endif %}
-
 
     {% block content %}
     {% endblock %}

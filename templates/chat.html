@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Чат с {{ partner.username }}{% endblock %}
+
+{% block content %}
+    <div class="panel-head">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            {% if current_user.role == 'trainer' %}
+                <a href="{{ url_for('chat_home') }}" class="btn-back">← Назад</a>
+            {% endif %}
+            <span>Чат с {{ partner.username }}</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <small style="color:#888; font-weight:400;">обновляется автоматически</small>
+            <a href="{{ url_for('index') }}" class="btn-exit-chat">Выйти из чата</a>
+        </div>
+    </div>
+
+    <iframe
+        src="{{ url_for('chat_messages', user_id=partner.id) }}"
+        class="chat-iframe"
+        title="Сообщения"></iframe>
+
+    <form method="POST"
+          action="{{ url_for('send_message', receiver_id=partner.id) }}"
+          class="chat-form">
+        <input type="text" name="text" placeholder="Ваше сообщение..."
+               required autocomplete="off" autofocus>
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+{% endblock %}
