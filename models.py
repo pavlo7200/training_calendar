@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 from flask_login import UserMixin
@@ -6,18 +5,18 @@ from flask_login import UserMixin
 from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash  # куча импортов которые нельзя трогать никому, только добавлять
 
-
-from config import app,db,login_manager
+from config import app, db, login_manager
 
 
 class User(UserMixin, db.Model):  # создает нашего пользователя с характеристиками
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True)
     password_hash = db.Column(db.String(200))
-    role = db.Column(db.String(20), default="client")# разделение доступа
+    role = db.Column(db.String(20), default="client")  # разделение доступа
     trainer_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
     trainer = db.relationship("User", remote_side=[id], backref="clients",
                               foreign_keys=[trainer_id])
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
@@ -55,11 +54,10 @@ class Comment(db.Model):  # комментарий тренера к трени�
     train_id = db.Column(db.Integer, db.ForeignKey("train.id"), nullable=False)
     author_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     text = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.now)
+    author = db.relationship("User", backref="comments")  # отдельно сохраняем юсернейм автора через relationship
 
-    author = db.relationship("User", backref="comments")  # чтобы выводить имя автора
 
-class Message(db.Model):  # сообщение в чате клиент ↔ тренер
+class Message(db.Model):  # сообщение в чате клиент - тренер
     id = db.Column(db.Integer, primary_key=True)
     sender_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     receiver_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
@@ -68,9 +66,11 @@ class Message(db.Model):  # сообщение в чате клиент ↔ тр
 
     sender = db.relationship("User", foreign_keys=[sender_id])
     receiver = db.relationship("User", foreign_keys=[receiver_id])
-    
+
+
 with app.app_context():
-        db.create_all()
+    db.create_all()
+
 
 @login_manager.user_loader
 def load_user(user_id):  # позволяет совершать быстрый вход

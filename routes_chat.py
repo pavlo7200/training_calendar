@@ -13,7 +13,7 @@ from models import User
 @app.route("/chat")
 @login_required
 def chat_home():
-    # тренер видит список клиентов для переписки (без формы добавления)
+    # тренер видит список клиентов для переписки
     if current_user.role == "trainer":
         clients = db.session.scalars(
             db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)

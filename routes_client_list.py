@@ -40,7 +40,6 @@ def add_client():
         elif client.trainer_id is not None:
             error = "У этого клиента уже есть тренер"
 
-    # Если есть ошибка — возвращаем ту же страницу с сообщением
     if error:
         clients = db.session.scalars(
             db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
