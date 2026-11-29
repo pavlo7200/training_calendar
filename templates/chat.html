@@ -3,16 +3,17 @@
 {% block title %}Чат с {{ partner.username }}{% endblock %}
 
 {% block content %}
+<div class="panel chat-panel">
     <div class="panel-head">
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="panel-head-left">
             {% if current_user.role == 'trainer' %}
                 <a href="{{ url_for('chat_home') }}" class="btn-back">← Назад</a>
             {% endif %}
             <span>Чат с {{ partner.username }}</span>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <small style="color:#888; font-weight:400;">обновляется автоматически</small>
+        <div class="panel-head-right">
+            <small class="chat-auto-note">обновляется автоматически</small>
             <a href="{{ url_for('index') }}" class="btn-exit-chat">Выйти из чата</a>
         </div>
     </div>

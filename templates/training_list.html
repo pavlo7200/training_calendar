@@ -16,7 +16,8 @@
         {% for ex in exercises %}
         <li>{{ ex.name_of_exercise }} — {{ ex.sets }} × {{ ex.reps }} {{ ex.kg }}кг
             {% if is_owner %}
-            <form action="{{ url_for('delete_exercise') }}" method="post" style="display:inline;">
+
+            <form action="{{ url_for('delete_exercise') }}" method="post" class="inline-form">
                 <input type="hidden" name="exercise_id" value="{{ ex.id }}">
                 <button type="submit" class="btn-delete" title="Удалить упражнение">×</button>
             </form>

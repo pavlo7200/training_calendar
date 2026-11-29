@@ -46,7 +46,6 @@ def add_client():
         ).all()
         return render_template("clients.html", clients=clients, error=error)
 
-    # Если всё хорошо — прикрепляем клиента
     client.trainer_id = current_user.id
     db.session.commit()
     return redirect(url_for("clients_page"))

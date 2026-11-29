@@ -13,14 +13,12 @@ from models import User
 @app.route("/chat")
 @login_required
 def chat_home():
-    # тренер видит список клиентов для переписки
     if current_user.role == "trainer":
         clients = db.session.scalars(
             db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
         ).all()
         return render_template("chat_list.html", clients=clients)
 
-    # клиент без тренера — некуда идти
     if not current_user.trainer_id:
         return "У вас пока не назначен тренер. Попросите тренера добавить вас.", 400
 

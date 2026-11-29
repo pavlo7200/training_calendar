@@ -5,14 +5,14 @@
 {% block content %}
 <h1>Мои клиенты</h1>
 
-<div class="panel" style="max-width: 500px;">
+<div class="panel panel-md">
 
     {% if error %}
         <p class="error">{{ error }}</p>
     {% endif %}
 
     <div class="panel-head">
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="panel-head-left">
             <a href="{{ url_for('index') }}" class="btn-back">← Назад</a>
             <span>Клиенты ({{ clients|length }})</span>
         </div>
@@ -22,10 +22,8 @@
         {% for c in clients %}
             <li class="client-item">
                 <span class="client-name">{{ c.username }}</span>
-                <form action="{{ url_for('remove_client', client_id=c.id) }}"
-                      method="post" style="margin: 0;">
-                    <button type="submit" class="btn-delete"
-                            title="Открепить клиента">×</button>
+                <form action="{{ url_for('remove_client', client_id=c.id) }}" method="post" class="inline-form">
+                    <button type="submit" class="btn-delete" title="Открепить клиента">×</button>
                 </form>
             </li>
         {% else %}
@@ -33,7 +31,8 @@
         {% endfor %}
     </ul>
 
-    <hr style="border: 0; border-top: 1px solid #eee; margin: 16px 0;">
+
+    <hr class="divider">
 
     <form method="POST" action="{{ url_for('add_client') }}" class="add-form">
         <input type="text" name="username" placeholder="Ник клиента" required>
