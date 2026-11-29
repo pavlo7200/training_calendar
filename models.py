@@ -54,6 +54,7 @@ class Comment(db.Model):  # комментарий тренера к трени�
     train_id = db.Column(db.Integer, db.ForeignKey("train.id"), nullable=False)
     author_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     text = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
     author = db.relationship("User", backref="comments")  # отдельно сохраняем юсернейм автора через relationship
 
 
