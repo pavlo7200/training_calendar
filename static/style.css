@@ -538,3 +538,28 @@ a.daylink {
     font-weight: 500;
     color: #333;
 }
+
+
+.calendar td.day.weekend {
+    background-color: #ffe6e6;
+    border-color: #ffcccc;
+}
+
+
+.calendar td.day.weekend .num {
+    color: #c00;
+    font-weight: bold;
+}
+
+
+.calendar td.day.weekend .event {
+    background-color: #ffd6d6;
+    color: #500;
+    border: 1px solid #ff9999;
+}
+
+
+.calendar td.day.today .num {
+    color: #ffffff;
+    font-weight: bold;
+}

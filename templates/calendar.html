@@ -41,11 +41,14 @@
     <tr>
         {% for day in week %}
         {% if day != 0 %}
-        <td class="day {% if today.year == year and today.month == month and today.day == day %}today{% endif %}">
+        <td class="day
+        {% if today.year == year and today.month == month and today.day == day %}today{% endif %}
+        {% if day in weekend_days %}weekend{% endif %}">
             <a class="daylink"
                href="{{ url_for('index', year=year, month=month, date='%02d.%02d.%04d' % (day, month, year)) }}">
                 <span class="num">{{ day }}</span>
             </a>
+
 
             {% if day in events %}
             {% for event in events[day] %}

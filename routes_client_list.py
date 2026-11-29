@@ -1,0 +1,68 @@
+from flask import render_template, request
+from flask import redirect, url_for
+
+from flask_login import login_required, current_user
+
+from config import app, db
+from models import User
+
+
+@app.route("/clients")
+@login_required
+def clients_page():
+    if current_user.role != "trainer":
+        return "Только тренер может управлять клиентами", 403
+
+    clients = db.session.scalars(
+        db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
+    ).all()
+    return render_template("clients.html", clients=clients)
+
+
+@app.route("/trainer/add_client", methods=["POST"])
+@login_required
+def add_client():
+    if current_user.role != "trainer":
+        return "Только тренер может добавлять клиентов", 403
+
+    username = (request.form.get("username") or "").strip()
+    error = None
+
+    if not username:
+        error = "Введите ник клиента"
+    else:
+        client = db.session.scalar(
+            db.select(User).filter_by(username=username, role="client")
+        )
+
+        if not client:
+            error = "Клиент с таким ником не найден"
+        elif client.trainer_id is not None:
+            error = "У этого клиента уже есть тренер"
+
+    # Если есть ошибка — возвращаем ту же страницу с сообщением
+    if error:
+        clients = db.session.scalars(
+            db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
+        ).all()
+        return render_template("clients.html", clients=clients, error=error)
+
+    # Если всё хорошо — прикрепляем клиента
+    client.trainer_id = current_user.id
+    db.session.commit()
+    return redirect(url_for("clients_page"))
+
+
+@app.route("/trainer/remove_client/<int:client_id>", methods=["POST"])
+@login_required
+def remove_client(client_id):
+    if current_user.role != "trainer":
+        return "Только тренер может откреплять клиентов", 403
+
+    client = db.session.get(User, client_id)
+    if not client or client.trainer_id != current_user.id:
+        return "Клиент не найден или не ваш", 404
+
+    client.trainer_id = None
+    db.session.commit()
+    return redirect(url_for("clients_page"))
