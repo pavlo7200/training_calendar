@@ -20,12 +20,12 @@
         </p>
         <div class="top-bar-actions">
             {% if current_user.role == 'trainer' %}
-                <a href="{{ url_for('clients_page') }}" class="top-bar-btn btn-clients">Клиенты</a>
+                <a href="{{ url_for('q.clients_page') }}" class="top-bar-btn btn-clients">Клиенты</a>
             {% endif %}
 
-            <a href="{{ url_for('chat_home') }}" class="top-bar-btn btn-chat">Чат</a>
+            <a href="{{ url_for('q.chat_home') }}" class="top-bar-btn btn-chat">Чат</a>
 
-            <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+            <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form">
                 <button class="top-bar-btn btn-logout">Выйти</button>
             </form>
         </div>

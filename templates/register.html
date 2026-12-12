@@ -4,7 +4,7 @@
 <h1>Регистрация</h1>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <div class="login-wrapper">
-    <form method="post" action="{{ url_for('register') }}">
+    <form method="post" action="{{ url_for('auth.register') }}">
         <input name="username" placeholder="Логин">
         <input name="password" type="password"
                placeholder="Пароль">
@@ -15,6 +15,6 @@
         </select>
         <button>Зарегистрироваться</button>
     </form>
-    <a href="{{ url_for('login') }}">Войти</a>
+    <a href="{{ url_for('auth.login') }}">Войти</a>
 </div>
 {% endblock %}

@@ -7,24 +7,24 @@
     <div class="panel-head">
         <div class="panel-head-left">
             {% if current_user.role == 'trainer' %}
-                <a href="{{ url_for('chat_home') }}" class="btn-back">← Назад</a>
+                <a href="{{ url_for('q.chat_home') }}" class="btn-back">← Назад</a>
             {% endif %}
             <span>Чат с {{ partner.username }}</span>
         </div>
 
         <div class="panel-head-right">
             <small class="chat-auto-note">обновляется автоматически</small>
-            <a href="{{ url_for('index') }}" class="btn-exit-chat">Выйти из чата</a>
+            <a href="{{ url_for('q.index') }}" class="btn-exit-chat">Выйти из чата</a>
         </div>
     </div>
 
     <iframe
-        src="{{ url_for('chat_messages', user_id=partner.id) }}"
+        src="{{ url_for('q.chat_messages', user_id=partner.id) }}"
         class="chat-iframe"
         title="Сообщения"></iframe>
 
     <form method="POST"
-          action="{{ url_for('send_message', receiver_id=partner.id) }}"
+          action="{{ url_for('q.send_message', receiver_id=partner.id) }}"
           class="chat-form">
         <input type="text" name="text" placeholder="Ваше сообщение..."
                required autocomplete="off" autofocus>

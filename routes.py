@@ -1,5 +1,0 @@
-import routes_calendar
-import routes_chat
-import routes_client_list
-import routes_login
-import routes_train_list
