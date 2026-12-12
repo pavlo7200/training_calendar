@@ -1,3 +1,5 @@
-from routes import auth,q
+from routes import auth,calendar, chat
+from routes import client_list, train_list
 
-blueprints = [auth.bp,q.bp]
+
+blueprints = [auth.bp, calendar.bp, chat.bp, client_list.bp, train_list.bp]

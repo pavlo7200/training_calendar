@@ -4,28 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="21c4a125-e8c3-40b2-ae3a-d9adc50941f3" name="Changes" comment="Добавил тренировочный базовый лист, исправил мелкие ошибки, но наверняка наделал новых">
-      <change afterPath="$PROJECT_DIR$/routes/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/routes/auth.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/routes/q.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/PythonProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/PythonProject.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes.py" beforeDir="false" afterPath="$PROJECT_DIR$/routess.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_calendar.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes_calendar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_chat.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes_chat.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_client_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes_client_list.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_login.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes_login.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_train_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes_train_list.py" afterDir="false" />
+    <list default="true" id="21c4a125-e8c3-40b2-ae3a-d9adc50941f3" name="Changes" comment="Blueprints, промежуточный код">
+      <change afterPath="$PROJECT_DIR$/routes/calendar.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/routes/chat.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/routes/client_list.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/routes/train_list.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/auth.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/q.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/q.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes_calendar.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes_chat.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes_client_list.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes_login.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes_train_list.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/calendar.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/chat.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/chat.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/chat_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/chat_list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/clients.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/clients.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/training_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/training_list.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -138,7 +134,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794163819364</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Blueprints, промежуточный код">
+      <option name="closed" value="true" />
+      <created>1797071487520</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1797071487520</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -171,6 +175,7 @@
     <MESSAGE value="База проекта, включает в себя календарь с возможностью записываться на тренировки(надо добавить тренировочный лист), регистрацию и вход с разделением ролей(добавить больше различий)" />
     <MESSAGE value="исправил небольшую ошибку оформления" />
     <MESSAGE value="Добавил тренировочный базовый лист, исправил мелкие ошибки, но наверняка наделал новых" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавил тренировочный базовый лист, исправил мелкие ошибки, но наверняка наделал новых" />
+    <MESSAGE value="Blueprints, промежуточный код" />
+    <option name="LAST_COMMIT_MESSAGE" value="Blueprints, промежуточный код" />
   </component>
 </project>

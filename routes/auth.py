@@ -6,7 +6,7 @@ from flask_login import login_user, logout_user
 from config import  db
 from models import User
 
-bp  = Blueprint("auth", __name__)
+bp  = Blueprint("auth", __name__, url_prefix="/auth")
 
 @bp.route("/register", methods=["GET", "POST"])
 def register():  # функция регистрации пользователя
@@ -27,7 +27,7 @@ def register():  # функция регистрации пользовател�
             db.session.add(user)
             db.session.commit()
             login_user(user)
-            return redirect(url_for("q.index"))
+            return redirect(url_for("calendar.index"))
     return render_template("register.html", error=error)
 
 
@@ -40,7 +40,7 @@ def login():
         user = db.session.scalar(query)
         if user and user.check_password(password):
             login_user(user)
-            return redirect(url_for("q.index"))
+            return redirect(url_for("calendar.index"))
         error = "Неверный логин или пароль"
         return render_template("login.html", error=error)
     return render_template("login.html")

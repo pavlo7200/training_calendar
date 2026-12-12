@@ -7,7 +7,7 @@
     <div class="panel-head">
         <span>{{ train.title }} — {{ "%02d"|format(train.day) }}.{{ "%02d"|format(train.month) }}.{{ train.year }}. Тренировка {{ user.username }}</span>
         <a class="panel-close"
-           href="{{ url_for('q.index', year=train.year, month=train.month) }}"
+           href="{{ url_for('calendar.index', year=train.year, month=train.month) }}"
            title="Закрыть">&times;</a>
     </div>
 
@@ -17,7 +17,7 @@
         <li>{{ ex.name_of_exercise }} — {{ ex.sets }} × {{ ex.reps }} {{ ex.kg }}кг
             {% if is_owner %}
 
-            <form action="{{ url_for('q.delete_exercise') }}" method="post" class="inline-form">
+            <form action="{{ url_for('train_list.delete_exercise') }}" method="post" class="inline-form">
                 <input type="hidden" name="exercise_id" value="{{ ex.id }}">
                 <button type="submit" class="btn-delete" title="Удалить упражнение">×</button>
             </form>
@@ -30,7 +30,7 @@
     {% endif %}
 
     {% if is_owner %}
-    <form action="{{ url_for('q.add_training') }}" method="post" class="add-form">
+    <form action="{{ url_for('train_list.add_training') }}" method="post" class="add-form">
         <input type="hidden" name="train_id" value="{{ train.id }}">
         <input type="text" name="name_of_exercise"
                placeholder="Название упражнения" maxlength="100" required>
@@ -54,7 +54,7 @@
     {% endif %}
 
     {% if is_trainer and not is_owner %}
-    <form action="{{ url_for('q.add_comment') }}" method="post" class="add-form">
+    <form action="{{ url_for('train_list.add_comment') }}" method="post" class="add-form">
         <input type="hidden" name="train_id" value="{{ train.id }}">
         <input type="text" name="text" placeholder="Комментарий тренера" maxlength="500" required>
         <button type="submit">Отправить</button>

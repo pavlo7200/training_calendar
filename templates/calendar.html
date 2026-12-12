@@ -6,20 +6,20 @@
 <h1>Календарь тренировок</h1>
 
 <div class="nav">
-    <a href="{{ url_for('q.index', year=prev[0], month=prev[1]) }}" title="Предыдущий месяц">&lsaquo;</a>
+    <a href="{{ url_for('calendar.index', year=prev[0], month=prev[1]) }}" title="Предыдущий месяц">&lsaquo;</a>
     <span class="month-name">{{ month_name }} {{ year }}</span>
-    <a href="{{ url_for('q.index', year=next[0], month=next[1]) }}" title="Следующий месяц">&rsaquo;</a>
+    <a href="{{ url_for('calendar.index', year=next[0], month=next[1]) }}" title="Следующий месяц">&rsaquo;</a>
 </div>
 {% if selected_date %}
 <div class="panel">
     <div class="panel-head">
         <span>Записаться на тренировку — {{ selected_date }}</span>
         <a class="panel-close"
-           href="{{ url_for('q.index', year=year, month=month) }}"
+           href="{{ url_for('calendar.index', year=year, month=month) }}"
            title="Закрыть">&times;</a>
     </div>
 
-    <form action="{{ url_for('q.add_event') }}" method="post" class="add-form">
+    <form action="{{ url_for('calendar.add_event') }}" method="post" class="add-form">
         <input type="hidden" name="date" value="{{ selected_date }}">
         <input type="time" name="time">
         <input type="text" name="title" placeholder="Что за тренировка?" maxlength="100" required>
@@ -45,7 +45,7 @@
         {% if today.year == year and today.month == month and today.day == day %}today{% endif %}
         {% if day in weekend_days %}weekend{% endif %}">
             <a class="daylink"
-               href="{{ url_for('q.index', year=year, month=month, date='%02d.%02d.%04d' % (day, month, year)) }}">
+               href="{{ url_for('calendar.index', year=year, month=month, date='%02d.%02d.%04d' % (day, month, year)) }}">
                 <span class="num">{{ day }}</span>
             </a>
 
@@ -57,9 +57,9 @@
                 {% if event[0] %}
                 <time>{{ event[0] }}</time>
                 {% endif %}
-                <a href="{{ url_for('q.train_page', train_id=event[2]) }}">{{ event[1] }}</a>
+                <a href="{{ url_for('train_list.train_page', train_id=event[2]) }}">{{ event[1] }}</a>
 
-                <form action="{{ url_for('q.delete_event') }}" method="post" class="inline-form">
+                <form action="{{ url_for('calendar.delete_event') }}" method="post" class="inline-form">
                     <input type="hidden" name="event_id" value="{{ event[2] }}">
                     <button type="submit" class="btn-delete" title="Удалить тренировку">×</button>
                 </form>
