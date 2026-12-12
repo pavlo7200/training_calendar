@@ -1,4 +1,4 @@
-from flask import render_template, request
+from flask import render_template, request,flash
 from flask import redirect, url_for,Blueprint
 
 from flask_login import login_user, logout_user
@@ -27,6 +27,7 @@ def register():  # функция регистрации пользовател�
             db.session.add(user)
             db.session.commit()
             login_user(user)
+            flash("Вы зарегистрировались и вошли","success")
             return redirect(url_for("calendar.index"))
     return render_template("register.html", error=error)
 
@@ -42,6 +43,7 @@ def login():
             login_user(user)
             return redirect(url_for("calendar.index"))
         error = "Неверный логин или пароль"
+
         return render_template("login.html", error=error)
     return render_template("login.html")
 

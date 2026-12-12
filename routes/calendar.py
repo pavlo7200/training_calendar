@@ -1,11 +1,11 @@
 from datetime import date
 import calendar
 from flask import render_template, request
-from flask import redirect, url_for
+from flask import redirect, url_for, flash
 
 from flask_login import login_required, current_user
 
-from config import app, db
+from config import db
 from models import User, Train
 from flask import Blueprint
 bp = Blueprint("calendar", __name__)
@@ -99,6 +99,7 @@ def add_event():
     db.session.add(Train(year=y, month=m, day=d, time=time_str, title=title, user_id=current_user.id))
     db.session.commit()
 
+    flash("Тренировка добавлена", "success")
     return redirect(url_for("calendar.index", year=y, month=m))
 
 
@@ -125,4 +126,5 @@ def delete_event():
     y, m = event.year, event.month
     db.session.delete(event)
     db.session.commit()
+    flash("Тренировка удалена", "success")
     return redirect(url_for("calendar.index", year=y, month=m))

@@ -1,10 +1,10 @@
 
-from flask import render_template, request
+from flask import render_template, request,flash
 from flask import redirect, url_for,Blueprint
 
 from flask_login import login_required, current_user
 
-from config import app, db
+from config import  db
 from models import User
 
 bp = Blueprint("client_list", __name__)
@@ -18,6 +18,7 @@ def clients_page():
     clients = db.session.scalars(
         db.select(User).filter_by(trainer_id=current_user.id).order_by(User.username)
     ).all()
+
     return render_template("clients.html", clients=clients)
 
 
@@ -50,6 +51,7 @@ def add_client():
 
     client.trainer_id = current_user.id
     db.session.commit()
+    flash("Вы добавили клиента","success")
     return redirect(url_for("client_list.clients_page"))
 
 
@@ -65,4 +67,5 @@ def remove_client(client_id):
 
     client.trainer_id = None
     db.session.commit()
+    flash("Вы открепили клиента", "success")
     return redirect(url_for("client_list.clients_page"))

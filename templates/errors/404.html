@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Страница не найдена</h1>
+<p>Такой страницы нет. Проверьте адрес.</p>
+<a href="{{ url_for('calendar.index') }}">
+К календарю тренировок</a>
+{% endblock %}

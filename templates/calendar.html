@@ -38,6 +38,7 @@
     </thead>
     <tbody>
     {% for week in weeks %}
+
     <tr>
         {% for day in week %}
         {% if day != 0 %}
@@ -74,7 +75,14 @@
         {% endfor %}
 
     </tr>
+
     {% endfor %}
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="flash-{{ category }}">{{ message }}</p>
+{% endfor %}
+
+
     </tbody>
 
 </table>

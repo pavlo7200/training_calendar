@@ -4,24 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="21c4a125-e8c3-40b2-ae3a-d9adc50941f3" name="Changes" comment="Blueprints, промежуточный код">
-      <change afterPath="$PROJECT_DIR$/routes/calendar.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/routes/chat.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/routes/client_list.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/routes/train_list.py" afterDir="false" />
+    <list default="true" id="21c4a125-e8c3-40b2-ae3a-d9adc50941f3" name="Changes" comment="Blueprints">
+      <change afterPath="$PROJECT_DIR$/routes/errors.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/errors/404.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/errors/500.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/auth.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/q.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/q.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_calendar.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_chat.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_client_list.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_login.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes_train_list.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/calendar.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/calendar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/chat.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/chat.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/client_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/client_list.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/train_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/train_list.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/chat.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/chat.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/chat_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/chat_list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/clients.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/clients.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/training_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/training_list.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -32,8 +28,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -75,7 +71,9 @@
     "Python.__init__.executor": "Run",
     "Python.app.executor": "Run",
     "Python.auth.executor": "Run",
+    "Python.calendar.executor": "Run",
     "Python.config.executor": "Run",
+    "Python.errors.executor": "Run",
     "Python.models.executor": "Run",
     "Python.q.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -142,7 +140,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797071487520</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Blueprints">
+      <option name="closed" value="true" />
+      <created>1797074500132</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1797074500132</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Blueprints">
+      <option name="closed" value="true" />
+      <created>1797074546358</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1797074546358</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -176,6 +190,7 @@
     <MESSAGE value="исправил небольшую ошибку оформления" />
     <MESSAGE value="Добавил тренировочный базовый лист, исправил мелкие ошибки, но наверняка наделал новых" />
     <MESSAGE value="Blueprints, промежуточный код" />
-    <option name="LAST_COMMIT_MESSAGE" value="Blueprints, промежуточный код" />
+    <MESSAGE value="Blueprints" />
+    <option name="LAST_COMMIT_MESSAGE" value="Blueprints" />
   </component>
 </project>

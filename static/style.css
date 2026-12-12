@@ -631,3 +631,10 @@ a.daylink {
     text-align: center;
     margin-top: 20px;
 }
+/*Флеши*/
+.flash-success {
+    color: green;
+}
+.flash-info {
+    color: grey;
+}

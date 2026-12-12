@@ -60,7 +60,12 @@
         <button type="submit">Отправить</button>
     </form>
     {% endif %}
+<body>
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="flash-{{ category }}">{{ message }}</p>
+{% endfor %}
 
+</body>
 
 </div>
 

@@ -7,7 +7,7 @@ from flask_login import login_required, current_user
 from sqlalchemy import or_, and_
 from models import Message
 
-from config import app, db
+from config import db
 from models import User
 
 bp = Blueprint("chat", __name__)

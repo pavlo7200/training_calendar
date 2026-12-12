@@ -1,10 +1,10 @@
 
 from flask import render_template, request
 from flask import redirect, url_for, Blueprint
-
+from flask import flash
 from flask_login import login_required, current_user
 
-from config import app, db
+from config import db
 from models import User, Train, TrainList, Comment
 
 bp = Blueprint("train_list", __name__)
@@ -75,7 +75,7 @@ def add_training():
         user_id=current_user.id,
     ))
     db.session.commit()
-
+    flash("Упражнение добавлено","success")
     return redirect(url_for("train_list.train_page", train_id=train.id))
 
 
@@ -102,6 +102,7 @@ def delete_exercise():
     train_id = exercise.train_id
     db.session.delete(exercise)
     db.session.commit()
+    flash("Упражнение удалено", "success")
 
     return redirect(url_for("train_list.train_page", train_id=train_id))
 
@@ -123,4 +124,5 @@ def add_comment():
 
     db.session.add(Comment(train_id=train.id, author_id=current_user.id, text=text))
     db.session.commit()
+    flash("Комментарий добавлен", "success")
     return redirect(url_for("train_list.train_page", train_id=train.id))
