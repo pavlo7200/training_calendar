@@ -638,3 +638,6 @@ a.daylink {
 .flash-info {
     color: grey;
 }
+.flash-error {
+    color: red;
+}

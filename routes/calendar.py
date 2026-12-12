@@ -120,10 +120,10 @@ def delete_event():
 
     if not event:
         return "Событие не найдено", 404
-
-    if event.user_id != current_user.id:  # удаляет только владелец
-        return "Можно удалять только свои тренировки"
     y, m = event.year, event.month
+    if event.user_id != current_user.id:  # удаляет только владелец
+        flash("Можно удалять только свои тренировки", "error")
+        return redirect(url_for("calendar.index", year=y, month=m))
     db.session.delete(event)
     db.session.commit()
     flash("Тренировка удалена", "success")
