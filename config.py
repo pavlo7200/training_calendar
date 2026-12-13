@@ -17,3 +17,5 @@ app.config["SQLALCHEMY_ECHO"] = True
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = "auth.login"
+
+login_manager.login_message = None
